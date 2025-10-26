@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>QuickBites - Sign Up</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" type="text/css" href="food.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="auth-container">
+        <div class="auth-background">
+            <div class="floating-food food-1"><i class="fas fa-hamburger"></i></div>
+            <div class="floating-food food-2"><i class="fas fa-pizza-slice"></i></div>
+            <div class="floating-food food-3"><i class="fas fa-hotdog"></i></div>
+            <div class="floating-food food-4"><i class="fas fa-french-fries"></i></div>
+        </div>
+
+        <div class="auth-content">
+            <div class="auth-brand">
+                <div class="brand-logo"><i class="fas fa-hamburger"></i> QuickBites</div>
+                <p class="brand-tagline">Fresh Food, Fast Delivery</p>
+            </div>
+
+            <div class="auth-form">
+                <div class="form-header">
+                    <h2>Create Account</h2>
+                    <p>Join QuickBites for fast, delicious delivery</p>
+                </div>
+
+                <form id="signup-form">
+                    <div class="form-group">
+                        <label for="name"><i class="fas fa-user"></i> Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email"><i class="fas fa-envelope"></i> Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password"><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" id="password" name="password" placeholder="Create a password" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirm-password"><i class="fas fa-lock"></i> Confirm Password</label>
+                        <input type="password" id="confirm-password" name="confirm-password"
+                            placeholder="Confirm your password" required>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="agree-terms" required>
+                            <span class="checkmark"></span>
+                            I agree to the <a href="#terms">Terms & Conditions</a>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="auth-btn">
+                        <span class="btn-text"><i class="fas fa-user-plus"></i> Create Account</span>
+                        <div class="btn-loader" style="display: none;">
+                            <div class="loader-spinner"></div>
+                        </div>
+                    </button>
+
+                    <div class="divider">
+                        <span>OR</span>
+                    </div>
+
+                    <button type="button" class="social-btn google-btn">
+                        <i class="fab fa-google"></i> Sign up with Google
+                    </button>
+
+                    <div class="auth-links">
+                        <p>Already have an account? <a href="login.html">Sign In</a></p>
+                        <p><a href="food.html" class="home-link"><i class="fas fa-arrow-left"></i> Back to Home</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('signup-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            const agreeTerms = document.getElementById('agree-terms').checked;
+            const btnText = document.querySelector('.btn-text');
+            const btnLoader = document.querySelector('.btn-loader');
+            const submitBtn = document.querySelector('.auth-btn');
+
+            // Basic validation
+            if (!name || !email || !password || !confirmPassword) {
+                showMessage('Please fill in all fields', 'error');
+                return;
+            }
+
+            if (!isValidEmail(email)) {
+                showMessage('Please enter a valid email address', 'error');
+                return;
+            }
+
+            if (password.length < 6) {
+                showMessage('Password must be at least 6 characters long', 'error');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showMessage('Passwords do not match!', 'error');
+                return;
+            }
+
+            if (!agreeTerms) {
+                showMessage('Please agree to the Terms & Conditions', 'error');
+                return;
+            }
+
+            // Show loading state
+            btnText.style.display = 'none';
+            btnLoader.style.display = 'block';
+            submitBtn.disabled = true;
+
+            // Simulate signup process
+            setTimeout(() => {
+                localStorage.setItem('userName', name);
+                localStorage.setItem('userEmail', email);
+                localStorage.setItem('isLoggedIn', 'true');
+
+                showMessage('Account created successfully! Redirecting...', 'success');
+
+                setTimeout(() => {
+                    window.location.href = 'food.html';
+                }, 1500);
+            }, 2000);
+        });
+
+        // Email validation
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        // Show messages (same as login page)
+        function showMessage(message, type) {
+            const existingMsg = document.querySelector('.form-message');
+            if (existingMsg) {
+                existingMsg.remove();
+            }
+
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `form-message ${type}`;
+            msgDiv.textContent = message;
+
+            const form = document.getElementById('signup-form');
+            form.insertBefore(msgDiv, form.firstChild);
+
+            setTimeout(() => {
+                if (msgDiv.parentNode) {
+                    msgDiv.remove();
+                }
+            }, 5000);
+        }
+
+        // Add input animations
+        document.querySelectorAll('.form-group input').forEach(input => {
+            input.addEventListener('focus', function () {
+                this.parentElement.classList.add('focused');
+            });
+
+            input.addEventListener('blur', function () {
+                if (!this.value) {
+                    this.parentElement.classList.remove('focused');
+                }
+            });
+        });
+
+        // Social signup (demo)
+        document.querySelector('.google-btn').addEventListener('click', function () {
+            showMessage('Google signup would be implemented here', 'info');
+        });
+
+        // Password strength indicator
+        document.getElementById('password').addEventListener('input', function () {
+            const password = this.value;
+            let strength = 0;
+
+            if (password.length >= 6) strength++;
+            if (password.match(/[a-z]/)) strength++;
+            if (password.match(/[A-Z]/)) strength++;
+            if (password.match(/[0-9]/)) strength++;
+            if (password.match(/[^a-zA-Z0-9]/)) strength++;
+
+            const strengthText = ['Very Weak', 'Weak', 'Fair', 'Good', 'Strong'];
+            const strengthColors = ['#ff4444', '#ff8800', '#ffaa00', '#88cc00', '#00aa00'];
+
+            let indicator = document.querySelector('.password-strength');
+            if (!indicator && password.length > 0) {
+                indicator = document.createElement('div');
+                indicator.className = 'password-strength';
+                this.parentElement.appendChild(indicator);
+            }
+
+            if (indicator && password.length > 0) {
+                indicator.textContent = `Password strength: ${strengthText[strength - 1] || 'Very Weak'}`;
+                indicator.style.color = strengthColors[strength - 1] || '#ff4444';
+                indicator.style.fontSize = '0.8rem';
+                indicator.style.marginTop = '5px';
+            } else if (indicator && password.length === 0) {
+                indicator.remove();
+            }
+        });
+    </script>
+</body>
+
+</html>

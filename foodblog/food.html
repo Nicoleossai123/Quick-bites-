@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>QuickBites</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" type="text/css" href="food.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-logo"><i class="fas fa-hamburger"></i> QuickBites</div>
+
+        <div class="nav-center">
+            <ul class="nav-links">
+                <li><a href="#home">HOME</a></li>
+                <li><a href="#menu">MENU</a></li>
+                <li><a href="#deals">DEALS</a></li>
+                <li><a href="#about">ABOUT</a></li>
+                <li><a href="#track">TRACK ORDER</a></li>
+                <li><a href="#contact">CONTACT</a></li>
+            </ul>
+        </div>
+
+        <div class="nav-right">
+            <div class="search-container">
+                <input type="text" placeholder="Search..." class="search-input">
+            </div>
+            <div class="nav-actions">
+                <span class="cart-icon"><i class="fas fa-shopping-cart"></i> <span id="cart-count">0</span></span>
+                <a href="login.html" class="login-link" id="auth-link">Login</a>
+                <a href="#near"> <span class="location"><i class="fas fa-map-marker-alt"></i></span></a>
+            </div>
+        </div>
+    </nav>
+    <header class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>
+                    <span class="hero-title-main">Delicious Food</span>
+                    <span class="hero-title-sub">Delivered Fast</span>
+                </h1>
+                <p class="hero-description">Fresh, hot meals delivered to your doorstep in 30 minutes or less!</p>
+                <h2 class="offer-text">
+                    <span class="offer-highlight">50% OFF</span>
+                    <span class="offer-sub">YOUR FIRST ONLINE ORDER!</span>
+                </h2>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">30</span>
+                        <span class="stat-label">Min Delivery</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">1000+</span>
+                        <span class="stat-label">Happy Customers</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">24/7</span>
+                        <span class="stat-label">Service</span>
+                    </div>
+                </div>
+                <div class="action-buttons">
+                    <button class="hero-btn primary-btn order-btn">
+                        <i class="fas fa-shopping-cart"></i> ORDER NOW
+                        <span class="btn-subtitle">Get 50% Off</span>
+                    </button>
+                    <button class="hero-btn secondary-btn pickup-btn">
+                        <i class="fas fa-store"></i> PICKUP
+                        <span class="btn-subtitle">Ready in 15 min</span>
+                    </button>
+                    <button class="hero-btn tertiary-btn delivery-btn">
+                        <i class="fas fa-truck"></i> DELIVERY
+                        <span class="btn-subtitle">Free over $25</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="hero-floating-elements">
+            <div class="floating-food food-1"><i class="fas fa-pizza-slice"></i></div>
+            <div class="floating-food food-2"><i class="fas fa-hamburger"></i></div>
+            <div class="floating-food food-3"><i class="fas fa-hotdog"></i></div>
+            <div class="floating-food food-4"><i class="fas fa-french-fries"></i></div>
+            <div class="floating-food food-5"><i class="fas fa-ice-cream"></i></div>
+            <div class="floating-food food-6"><i class="fas fa-cookie-bite"></i></div>
+            <div class="floating-food food-7"><i class="fas fa-drumstick-bite"></i></div>
+            <div class="floating-food food-8"><i class="fas fa-coffee"></i></div>
+            <div class="floating-food food-9"><i class="fas fa-wine-glass"></i></div>
+            <div class="floating-food food-10"><i class="fas fa-candy-cane"></i></div>
+        </div>
+    </header>
+    <section class="menu-section" id="menu">
+        <div class="menu-floating-elements">
+            <div class="floating-ingredient ingredient-1"><i class="fas fa-pepper-hot"></i></div>
+            <div class="floating-ingredient ingredient-2"><i class="fas fa-cheese"></i></div>
+            <div class="floating-ingredient ingredient-3"><i class="fas fa-carrot"></i></div>
+            <div class="floating-ingredient ingredient-4"><i class="fas fa-seedling"></i></div>
+            <div class="floating-ingredient ingredient-5"><i class="fas fa-fish"></i></div>
+        </div>
+        <h2>Our Menu</h2>
+        <div class="menu-categories">
+            <div class="category">
+                <h3>BURGERS</h3>
+                <div class="menu-items">
+                    <div class="menu-item" data-name="Classic Burger" data-price="6.99">
+                        <img src="images/burger.webp" alt="Classic Burger" class="menu-img">
+                        <div class="menu-item-content">
+                            <h4>Classic Burger</h4>
+                            <p class="price">$6.99</p>
+                        </div>
+                        <button class="add-cart-btn">Add to Cart</button>
+                    </div>
+                    <div class="menu-item" data-name="Cheeseburger" data-price="7.99">
+                        <img src="images/burger.jpg" alt="Cheeseburger" class="menu-img">
+                        <div class="menu-item-content">
+                            <h4>Cheese Burger</h4>
+                            <p class="price">$7.99</p>
+                        </div>
+                        <button class="add-cart-btn">Add to Cart</button>
+                    </div>
+                </div>
+                <button class="view-all-btn">View All</button>
+            </div>
+
+            <div class="category">
+                <h3>PIZZAS</h3>
+                <div class="menu-items">
+                    <div class="menu-item" data-name="Margherita Pizza" data-price="12.99">
+                        <img src="images/pizza 1.jpg" alt="Margherita Pizza" class="menu-img">
+                        <div class="menu-item-content">
+                            <h4>Margherita Pizza</h4>
+                            <p class="price">$12.99</p>
+                        </div>
+                        <button class="add-cart-btn">Add to Cart</button>
+                    </div>
+                    <div class="menu-item" data-name="Pepperoni Pizza" data-price="14.99">
+                        <img src="images/VeggiePizza.jpg" alt="Pepperoni Pizza" class="menu-img">
+                        <div class="menu-item-content">
+                            <h4>Pepperoni Pizza</h4>
+                            <p class="price">$14.99</p>
+                        </div>
+                        <button class="add-cart-btn">Add to Cart</button>
+                    </div>
+                </div>
+                <button class="view-all-btn">View All</button>
+            </div>
+
+            <div class="category">
+                <h3>SIDES</h3>
+                <div class="menu-items">
+                    <div class="menu-item" data-name="French Fries" data-price="3.99">
+                        <img src="images/frenchfries.jpg" alt="French Fries" class="menu-img">
+                        <div class="menu-item-content">
+                            <h4>French Fries</h4>
+                            <p class="price">$3.99</p>
+                        </div>
+                        <button class="add-cart-btn">Add to Cart</button>
+                    </div>
+                    <div class="menu-item" data-name="Onion Rings" data-price="4.99">
+                        <img src="images/Onionring.jpg" alt="Onion Rings" class="menu-img">
+                        <div class="menu-item-content">
+                            <h4>Onion Rings</h4>
+                            <p class="price">$4.99</p>
+                        </div>
+                        <button class="add-cart-btn">Add to Cart</button>
+                    </div>
+                </div>
+                <button class="view-all-btn">View All</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="deals-section" id="deals">
+        <div class="deals-floating-elements">
+            <div class="floating-discount discount-1"><i class="fas fa-percentage"></i></div>
+            <div class="floating-discount discount-2"><i class="fas fa-tags"></i></div>
+            <div class="floating-discount discount-3"><i class="fas fa-gift"></i></div>
+            <div class="floating-discount discount-4"><i class="fas fa-clock"></i></div>
+        </div>
+        <h2>Featured Deals</h2>
+        <div class="deals-container">
+            <div class="deal-item" data-name="Combo #1" data-price="8.99">
+                <h4>Combo #1</h4>
+                <p>Burger + Drink</p>
+                <p class="price">$8.99</p>
+                <button class="add-cart-btn">Add to Cart</button>
+            </div>
+            <div class="deal-item" data-name="Family Deal" data-price="24.99">
+                <h4>Family Deal</h4>
+                <p>2 Pizzas + Sides</p>
+                <p class="price">$24.99</p>
+                <button class="add-cart-btn">Add to Cart</button>
+            </div>
+            <div class="deal-item" data-name="Mega Pizza Deal" data-price="18.99">
+                <h4>Mega Pizza Deal</h4>
+                <p>Large Pizza + Drink</p>
+                <p class="price">$18.99</p>
+                <button class="add-cart-btn">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="track-order" id="track">
+        <h2>Track Your Order</h2>
+        <div class="track-container">
+            <div class="track-form">
+                <input type="text" id="order-id" placeholder="Enter Order ID" class="track-input">
+                <button onclick="trackOrder()" class="track-btn">Track Order</button>
+            </div>
+            <div id="track-result" class="track-result"></div>
+        </div>
+    </section>
+    <section class="why-choose-us" id="about">
+        <h2>Why Choose Us?</h2>
+        <div class="features">
+            <div class="feature">
+                <h3>Fast Delivery</h3>
+                <p>Get your order in 30 minutes or less!</p>
+            </div>
+            <div class="feature">
+                <h3>Fresh Ingredients</h3>
+                <p>Made with the freshest, locally-sourced ingredients.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="reviews-section">
+        <div class="container">
+            <h2>What Our Customers Say</h2>
+            <p class="section-subtitle">Real reviews from real customers</p>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="review-info">
+                            <h4>John D.</h4>
+                            <div class="review-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="review-date">2 days ago</div>
+                    </div>
+                    <p class="review-text">"Absolutely amazing burgers! The Classic Burger was perfectly cooked and the
+                        delivery was super fast. Definitely ordering again!"</p>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div class="review-info">
+                            <h4>Sarah M.</h4>
+                            <div class="review-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="review-date">1 week ago</div>
+                    </div>
+                    <p class="review-text">"Great pizza selection and fast delivery! The Margherita pizza was fresh and
+                        delicious. Will be back for more."</p>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <div class="review-info">
+                            <h4>Mike R.</h4>
+                            <div class="review-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="review-date">3 days ago</div>
+                    </div>
+                    <p class="review-text">"Outstanding service! My order arrived 10 minutes early and everything was
+                        hot and fresh. The french fries were crispy perfection!"</p>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">
+                            <i class="fas fa-user-nurse"></i>
+                        </div>
+                        <div class="review-info">
+                            <h4>Lisa K.</h4>
+                            <div class="review-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="review-date">5 days ago</div>
+                    </div>
+                    <p class="review-text">"Love the family deals! Perfect for our movie nights. The app is easy to use
+                        and tracking is super convenient."</p>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">
+                            <i class="fas fa-user-astronaut"></i>
+                        </div>
+                        <div class="review-info">
+                            <h4>Alex T.</h4>
+                            <div class="review-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="review-date">1 week ago</div>
+                    </div>
+                    <p class="review-text">"Good variety and reasonable prices. The combo deals are great value for
+                        money. Delivery could be a bit faster but overall satisfied."</p>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <div class="review-info">
+                            <h4>Emma W.</h4>
+                            <div class="review-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="review-date">4 days ago</div>
+                    </div>
+                    <p class="review-text">"Excellent customer service! Had an issue with my order and they resolved it
+                        immediately with a free replacement. Highly recommend!"</p>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">
+                            <i class="fas fa-user-friends"></i>
+                        </div>
+                        <div class="review-info">
+                            <h4>The Johnsons</h4>
+                            <div class="review-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="review-date">6 days ago</div>
+                    </div>
+                    <p class="review-text">"Our go-to place for family dinners! Kids love the pizza and we appreciate
+                        the healthy options. Always consistent quality."</p>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <div class="review-info">
+                            <h4>David L.</h4>
+                            <div class="review-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="review-date">1 week ago</div>
+                    </div>
+                    <p class="review-text">"Great food quality and packaging. Everything arrived intact and warm. The
+                        onion rings are addictive! Will definitely order again."</p>
+                </div>
+            </div>
+
+            <div class="reviews-summary">
+                <div class="rating-overview">
+                    <div class="overall-rating">
+                        <span class="rating-number">4.8</span>
+                        <div class="rating-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="rating-text">Based on 1,247 reviews</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="near-section" id="near">
+        <div class="container">
+            <h2>Nearby Restaurants</h2>
+            <p class="section-subtitle">Discover amazing food spots around you</p>
+            <div class="near-list">
+                <div class="near-item">
+                    <div class="restaurant-icon"><i class="fas fa-pizza-slice"></i></div>
+                    <div class="restaurant-info">
+                        <h4>Pizza Palace</h4>
+                        <p class="address"><i class="fas fa-map-marker-alt"></i> 123 Main St, Cityville</p>
+                        <p class="distance"><i class="fas fa-walking"></i> 0.3 miles away</p>
+                        <div class="restaurant-details">
+                            <span class="rating"><i class="fas fa-star"></i> 4.8</span>
+                            <span class="delivery-time"><i class="fas fa-clock"></i> 25 min</span>
+                        </div>
+                        <a href="https://www.google.com/maps/search/?api=1&query=123+Main+St+Cityville" target="_blank"
+                            class="map-link">
+                            <i class="fas fa-directions"></i> Get Directions
+                        </a>
+                    </div>
+                </div>
+
+                <div class="near-item">
+                    <div class="restaurant-icon"><i class="fas fa-hamburger"></i></div>
+                    <div class="restaurant-info">
+                        <h4>Burger Haven</h4>
+                        <p class="address"><i class="fas fa-map-marker-alt"></i> 456 Oak Ave, Townsburg</p>
+                        <p class="distance"><i class="fas fa-walking"></i> 0.5 miles away</p>
+                        <div class="restaurant-details">
+                            <span class="rating"><i class="fas fa-star"></i> 4.6</span>
+                            <span class="delivery-time"><i class="fas fa-clock"></i> 20 min</span>
+                        </div>
+                        <a href="https://www.google.com/maps/search/?api=1&query=456+Oak+Ave+Townsburg" target="_blank"
+                            class="map-link">
+                            <i class="fas fa-directions"></i> Get Directions
+                        </a>
+                    </div>
+                </div>
+
+                <div class="near-item">
+                    <div class="restaurant-icon"><i class="fas fa-utensils"></i></div>
+                    <div class="restaurant-info">
+                        <h4>Pasta Point</h4>
+                        <p class="address"><i class="fas fa-map-marker-alt"></i> 789 Pine Rd, Villageton</p>
+                        <p class="distance"><i class="fas fa-walking"></i> 0.7 miles away</p>
+                        <div class="restaurant-details">
+                            <span class="rating"><i class="fas fa-star"></i> 4.9</span>
+                            <span class="delivery-time"><i class="fas fa-clock"></i> 30 min</span>
+                        </div>
+                        <a href="https://www.google.com/maps/search/?api=1&query=789+Pine+Rd+Villageton" target="_blank"
+                            class="map-link">
+                            <i class="fas fa-directions"></i> Get Directions
+                        </a>
+                    </div>
+                </div>
+
+                <div class="near-item">
+                    <div class="restaurant-icon"><i class="fas fa-fish"></i></div>
+                    <div class="restaurant-info">
+                        <h4>Sushi Station</h4>
+                        <p class="address"><i class="fas fa-map-marker-alt"></i> 234 Bamboo St, Downtown</p>
+                        <p class="distance"><i class="fas fa-walking"></i> 0.4 miles away</p>
+                        <div class="restaurant-details">
+                            <span class="rating"><i class="fas fa-star"></i> 4.7</span>
+                            <span class="delivery-time"><i class="fas fa-clock"></i> 35 min</span>
+                        </div>
+                        <a href="https://www.google.com/maps/search/?api=1&query=234+Bamboo+St+Downtown" target="_blank"
+                            class="map-link">
+                            <i class="fas fa-directions"></i> Get Directions
+                        </a>
+                    </div>
+                </div>
+
+                <div class="near-item">
+                    <div class="restaurant-icon"><i class="fas fa-drumstick-bite"></i></div>
+                    <div class="restaurant-info">
+                        <h4>Crispy Chicken Co.</h4>
+                        <p class="address"><i class="fas fa-map-marker-alt"></i> 567 Crisp Ave, Midtown</p>
+                        <p class="distance"><i class="fas fa-walking"></i> 0.6 miles away</p>
+                        <div class="restaurant-details">
+                            <span class="rating"><i class="fas fa-star"></i> 4.5</span>
+                            <span class="delivery-time"><i class="fas fa-clock"></i> 22 min</span>
+                        </div>
+                        <a href="https://www.google.com/maps/search/?api=1&query=567+Crisp+Ave+Midtown" target="_blank"
+                            class="map-link">
+                            <i class="fas fa-directions"></i> Get Directions
+                        </a>
+                    </div>
+                </div>
+
+                <div class="near-item">
+                    <div class="restaurant-icon"><i class="fas fa-seedling"></i></div>
+                    <div class="restaurant-info">
+                        <h4>Green Garden Café</h4>
+                        <p class="address"><i class="fas fa-map-marker-alt"></i> 890 Leaf Lane, Greendale</p>
+                        <p class="distance"><i class="fas fa-walking"></i> 0.8 miles away</p>
+                        <div class="restaurant-details">
+                            <span class="rating"><i class="fas fa-star"></i> 4.8</span>
+                            <span class="delivery-time"><i class="fas fa-clock"></i> 28 min</span>
+                        </div>
+                        <a href="https://www.google.com/maps/search/?api=1&query=890+Leaf+Lane+Greendale"
+                            target="_blank" class="map-link">
+                            <i class="fas fa-directions"></i> Get Directions
+                        </a>
+                    </div>
+                </div>
+
+                <div class="near-item">
+                    <div class="restaurant-icon"><i class="fas fa-ice-cream"></i></div>
+                    <div class="restaurant-info">
+                        <h4>Sweet Treats Deli</h4>
+                        <p class="address"><i class="fas fa-map-marker-alt"></i> 345 Sugar St, Sweetville</p>
+                        <p class="distance"><i class="fas fa-walking"></i> 0.9 miles away</p>
+                        <div class="restaurant-details">
+                            <span class="rating"><i class="fas fa-star"></i> 4.6</span>
+                            <span class="delivery-time"><i class="fas fa-clock"></i> 15 min</span>
+                        </div>
+                        <a href="https://www.google.com/maps/search/?api=1&query=345+Sugar+St+Sweetville"
+                            target="_blank" class="map-link">
+                            <i class="fas fa-directions"></i> Get Directions
+                        </a>
+                    </div>
+                </div>
+
+                <div class="near-item">
+                    <div class="restaurant-icon"><i class="fas fa-pepper-hot"></i></div>
+                    <div class="restaurant-info">
+                        <h4>Spice Route Indian</h4>
+                        <p class="address"><i class="fas fa-map-marker-alt"></i> 678 Curry Blvd, Spicetown</p>
+                        <p class="distance"><i class="fas fa-walking"></i> 1.2 miles away</p>
+                        <div class="restaurant-details">
+                            <span class="rating"><i class="fas fa-star"></i> 4.9</span>
+                            <span class="delivery-time"><i class="fas fa-clock"></i> 40 min</span>
+                        </div>
+                        <a href="https://www.google.com/maps/search/?api=1&query=678+Curry+Blvd+Spicetown"
+                            target="_blank" class="map-link">
+                            <i class="fas fa-directions"></i> Get Directions
+                        </a>
+                    </div>
+                </div>
+
+                <div class="near-item">
+                    <div class="restaurant-icon"><i class="fas fa-coffee"></i></div>
+                    <div class="restaurant-info">
+                        <h4>Bean There Café</h4>
+                        <p class="address"><i class="fas fa-map-marker-alt"></i> 912 Coffee Corner, Brewtown</p>
+                        <p class="distance"><i class="fas fa-walking"></i> 0.2 miles away</p>
+                        <div class="restaurant-details">
+                            <span class="rating"><i class="fas fa-star"></i> 4.7</span>
+                            <span class="delivery-time"><i class="fas fa-clock"></i> 10 min</span>
+                        </div>
+                        <a href="https://www.google.com/maps/search/?api=1&query=912+Coffee+Corner+Brewtown"
+                            target="_blank" class="map-link">
+                            <i class="fas fa-directions"></i> Get Directions
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checkout section moved here for a dedicated area after About -->
+    <section class="checkout-section" id="checkout">
+        <h2>Order & Checkout</h2>
+        <div class="cart-list"></div>
+        <div class="cart-summary">
+            <p class="cart-total">Total: $0</p>
+            <button type="button" class="checkout-btn" disabled>Checkout</button>
+        </div>
+        <form class="checkout-form" style="display:none;">
+            <h3>Checkout</h3>
+            <label>Name: <input type="text" name="name" required></label><br>
+            <label>Address: <input type="text" name="address" required></label><br>
+            <label>Email: <input type="email" name="email" required></label><br>
+            <button type="submit" class="order-btn">Place Order</button>
+        </form>
+        <div class="checkout-success" style="display:none;"></div>
+    </section>
+    <section class="connect-section" id="contact">
+        <h2>Connect With Us</h2>
+        <div class="newsletter">
+            <p>Newsletter Signup: Subscribe for exclusive offers!</p>
+            <div class="newsletter-form">
+                <input type="email" placeholder="Enter your email" class="newsletter-input">
+                <button class="newsletter-btn">Subscribe</button>
+            </div>
+        </div>
+        <div class="social-media">
+            <a href="#" class="social-link">Facebook</a> |
+            <a href="#" class="social-link">Instagram</a> |
+            <a href="#" class="social-link">Twitter</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="footer-logo"><i class="fas fa-hamburger"></i> QuickBites</div>
+                    <p class="footer-description">
+                        Delicious food delivered fast! We're committed to serving you the best meals with quick delivery
+                        and exceptional service. Your satisfaction is our priority.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <div class="footer-links">
+                        <a href="#home">Home</a>
+                        <a href="#menu">Menu</a>
+                        <a href="#deals">Deals</a>
+                        <a href="#about">About Us</a>
+                        <a href="#track">Track Order</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Customer Care</h3>
+                    <div class="footer-links">
+                        <a href="#contact">Contact Us</a>
+                        <a href="#help">Help Center</a>
+                        <a href="#faq">FAQ</a>
+                        <a href="#feedback">Feedback</a>
+                        <a href="#careers">Careers</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <div class="footer-contact">
+                        <span><i class="fas fa-phone"></i> (555) 123-FOOD</span>
+                        <span><i class="fas fa-envelope"></i> info@quickbites.com</span>
+                        <span><i class="fas fa-map-marker-alt"></i> 123 Food Street, City</span>
+                        <span><i class="fas fa-clock"></i> 24/7 Delivery</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 QuickBites. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#privacy">Privacy Policy</a>
+                    <a href="#terms">Terms of Service</a>
+                    <a href="#cookies">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script>
+        // Check login status on page load
+        document.addEventListener('DOMContentLoaded', function () {
+            updateAuthLink();
+        });
+
+        function updateAuthLink() {
+            const authLink = document.getElementById('auth-link');
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+
+            if (isLoggedIn) {
+                const userEmail = localStorage.getItem('userEmail') || 'User';
+                authLink.textContent = `Logout (${userEmail})`;
+                authLink.href = '#';
+                authLink.onclick = function (e) {
+                    e.preventDefault();
+                    logout();
+                };
+            } else {
+                authLink.textContent = 'Login';
+                authLink.href = 'login.html';
+                authLink.onclick = null;
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('userEmail');
+            localStorage.removeItem('userName');
+            alert('Logged out successfully!');
+            updateAuthLink();
+        }
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href.startsWith('#')) {
+                    e.preventDefault();
+                    document.querySelector(href).scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Track Order functionality
+        function trackOrder() {
+            const orderId = document.getElementById('order-id').value;
+            const trackResult = document.getElementById('track-result');
+
+            if (!orderId) {
+                trackResult.innerHTML = '<p style="color: red;">Please enter an Order ID</p>';
+                return;
+            }
+
+            // Simulate order tracking (in real app, this would call an API)
+            const orderStatuses = [
+                'Order Confirmed',
+                'Preparing Your Food',
+                'Out for Delivery',
+                'Delivered'
+            ];
+
+            const randomStatus = orderStatuses[Math.floor(Math.random() * orderStatuses.length)];
+            const estimatedTime = Math.floor(Math.random() * 30) + 10; // 10-40 minutes
+
+            trackResult.innerHTML = `
+            <div class="order-status">
+                <h3>Order #${orderId}</h3>
+                <p><strong>Status:</strong> ${randomStatus}</p>
+                <p><strong>Estimated Time:</strong> ${estimatedTime} minutes</p>
+            </div>
+        `;
+        }
+
+        // Cart logic
+        const cart = [];
+        const cartList = document.querySelector('.cart-list');
+        const cartTotal = document.querySelector('.cart-total');
+        const checkoutBtn = document.querySelector('.checkout-btn');
+        const checkoutForm = document.querySelector('.checkout-form');
+        const checkoutSuccess = document.querySelector('.checkout-success');
+
+        function updateCart() {
+            if (cartList) {
+                cartList.innerHTML = '';
+            }
+            let total = 0;
+            cart.forEach((item, idx) => {
+                total += item.price * item.qty;
+                if (cartList) {
+                    const div = document.createElement('div');
+                    div.className = 'cart-item';
+                    div.innerHTML = `${item.name} ($${item.price}) x ${item.qty} <button type="button" data-idx="${idx}" class="remove-btn">Remove</button>`;
+                    cartList.appendChild(div);
+                }
+            });
+
+            // Update cart count in header
+            const cartCount = document.getElementById('cart-count');
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            if (cartCount) {
+                cartCount.textContent = totalItems;
+            }
+
+            if (cartTotal) {
+                cartTotal.textContent = `Total: $${total}`;
+            }
+        }
+
+        // Handle add to cart buttons for new menu items
+        document.addEventListener('click', function (e) {
+            if (e.target.classList.contains('add-cart-btn')) {
+                const menuItem = e.target.closest('.menu-item') || e.target.closest('.deal-item');
+                if (menuItem) {
+                    const name = menuItem.getAttribute('data-name');
+                    const price = parseFloat(menuItem.getAttribute('data-price'));
+                    const idx = cart.findIndex(i => i.name === name);
+                    if (idx > -1) {
+                        cart[idx].qty += 1;
+                    } else {
+                        cart.push({ name, price, qty: 1 });
+                    }
+                    updateCart();
+
+                    // Show notification
+                    const cartNotify = document.querySelector('.cart-notify');
+                    if (cartNotify) {
+                        cartNotify.textContent = `${name} added to cart!`;
+                        cartNotify.style.display = 'block';
+                        cartNotify.classList.add('show');
+                        setTimeout(() => {
+                            cartNotify.classList.remove('show');
+                            cartNotify.style.display = 'none';
+                        }, 1200);
+                    }
+                }
+            }
+        });
+
+        // Ensure checkout button reflects current cart state on load
+        if (checkoutBtn) {
+            checkoutBtn.disabled = cart.length === 0;
+        }
+
+        const cartNotify = document.querySelector('.cart-notify');
+        document.querySelectorAll('.items .order-btn').forEach(btn => {
+            btn.addEventListener('click', function () {
+                const itemDiv = this.closest('.item');
+                const name = itemDiv.getAttribute('data-name');
+                const price = parseInt(itemDiv.getAttribute('data-price'));
+                const idx = cart.findIndex(i => i.name === name);
+                if (idx > -1) {
+                    cart[idx].qty += 1;
+                } else {
+                    cart.push({ name, price, qty: 1 });
+                }
+                updateCart();
+                // Show notification
+                cartNotify.textContent = `${name} added to cart!`;
+                cartNotify.style.display = 'block';
+                cartNotify.classList.add('show');
+                setTimeout(() => {
+                    cartNotify.classList.remove('show');
+                    cartNotify.style.display = 'none';
+                }, 1200);
+                // Highlight cart
+                document.querySelector('.cart-list').classList.add('highlight-cart');
+                setTimeout(() => {
+                    document.querySelector('.cart-list').classList.remove('highlight-cart');
+                }, 700);
+            });
+        });
+
+        cartList.addEventListener('click', function (e) {
+            if (e.target.classList.contains('remove-btn')) {
+                const idx = parseInt(e.target.getAttribute('data-idx'));
+                cart.splice(idx, 1);
+                updateCart();
+            }
+        });
+
+        checkoutBtn.addEventListener('click', function () {
+            checkoutForm.style.display = 'block';
+            checkoutBtn.style.display = 'none';
+        });
+
+        checkoutForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            checkoutForm.style.display = 'none';
+            checkoutSuccess.style.display = 'block';
+            checkoutSuccess.textContent = 'Thank you for your order! Your food is on the way.';
+            cart.length = 0;
+            updateCart();
+            setTimeout(() => {
+                checkoutSuccess.style.display = 'none';
+                checkoutBtn.style.display = 'inline-block';
+            }, 4000);
+        });
+    </script>
+</body>
+
+</html>

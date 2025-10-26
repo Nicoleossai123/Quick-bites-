@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>QuickBites - Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" type="text/css" href="food.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="auth-container">
+        <div class="auth-background">
+            <div class="floating-food food-1"><i class="fas fa-hamburger"></i></div>
+            <div class="floating-food food-2"><i class="fas fa-pizza-slice"></i></div>
+            <div class="floating-food food-3"><i class="fas fa-hotdog"></i></div>
+            <div class="floating-food food-4"><i class="fas fa-french-fries"></i></div>
+        </div>
+
+        <div class="auth-content">
+            <div class="auth-brand">
+                <div class="brand-logo"><i class="fas fa-hamburger"></i> QuickBites</div>
+                <p class="brand-tagline">Fresh Food, Fast Delivery</p>
+            </div>
+
+            <div class="auth-form">
+                <div class="form-header">
+                    <h2>Welcome Back!</h2>
+                    <p>Sign in to your account to continue ordering</p>
+                </div>
+
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="email"><i class="fas fa-envelope"></i> Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password"><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="remember">
+                            <span class="checkmark"></span>
+                            Remember me
+                        </label>
+                        <a href="#" class="forgot-link">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" class="auth-btn">
+                        <span class="btn-text">Sign In</span>
+                        <div class="btn-loader" style="display: none;">
+                            <div class="loader-spinner"></div>
+                        </div>
+                    </button>
+
+                    <div class="divider">
+                        <span>OR</span>
+                    </div>
+
+                    <button type="button" class="social-btn google-btn">
+                        <i class="fab fa-google"></i> Continue with Google
+                    </button>
+
+                    <div class="auth-links">
+                        <p>Don't have an account? <a href="signup.html">Create Account</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('login-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const btnText = document.querySelector('.btn-text');
+            const btnLoader = document.querySelector('.btn-loader');
+            const submitBtn = document.querySelector('.auth-btn');
+
+            // Basic validation
+            if (!email || !password) {
+                showMessage('Please fill in all fields', 'error');
+                return;
+            }
+
+            if (!isValidEmail(email)) {
+                showMessage('Please enter a valid email address', 'error');
+                return;
+            }
+
+            // Show loading state
+            btnText.style.display = 'none';
+            btnLoader.style.display = 'block';
+            submitBtn.disabled = true;
+
+            // Simulate login process
+            setTimeout(() => {
+                // Store login status in localStorage
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('userEmail', email);
+
+                showMessage('Login successful! Redirecting...', 'success');
+
+                setTimeout(() => {
+                    window.location.href = 'food.html';
+                }, 1500);
+            }, 2000);
+        });
+
+        // Email validation
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        // Show messages
+        function showMessage(message, type) {
+            // Remove existing messages
+            const existingMsg = document.querySelector('.form-message');
+            if (existingMsg) {
+                existingMsg.remove();
+            }
+
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `form-message ${type}`;
+            msgDiv.textContent = message;
+
+            const form = document.getElementById('login-form');
+            form.insertBefore(msgDiv, form.firstChild);
+
+            // Remove message after 5 seconds
+            setTimeout(() => {
+                if (msgDiv.parentNode) {
+                    msgDiv.remove();
+                }
+            }, 5000);
+        }
+
+        // Add input animations
+        document.querySelectorAll('.form-group input').forEach(input => {
+            input.addEventListener('focus', function () {
+                this.parentElement.classList.add('focused');
+            });
+
+            input.addEventListener('blur', function () {
+                if (!this.value) {
+                    this.parentElement.classList.remove('focused');
+                }
+            });
+        });
+
+        // Social login (demo)
+        document.querySelector('.google-btn').addEventListener('click', function () {
+            showMessage('Google login would be implemented here', 'info');
+        });
+
+        // Check if user is already logged in
+        if (localStorage.getItem('isLoggedIn') === 'true') {
+            showMessage('You are already logged in. Redirecting...', 'info');
+            setTimeout(() => {
+                window.location.href = 'food.html';
+            }, 2000);
+        }
+    </script>
+</body>
+
+</html>
